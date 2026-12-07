@@ -10,11 +10,11 @@
     },
     {
       "group": "CLOUD",
-      "items": ["GCP", "Vultr", "Terraform"]
+      "items": ["GCP", "Vultr", "Cloudflare", "Terraform"]
     },
     {
       "group": "FRONTEND",
-      "items": ["React", "Next.js"]
+      "items": ["React", "Next.js", "Vite"]
     }
   ]
 }
