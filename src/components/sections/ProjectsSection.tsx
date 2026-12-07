@@ -9,18 +9,22 @@ export default function ProjectsSection() {
 
   return (
     <>
-      {/* Projects */}
+      {/* Products */}
       <section className={styles.section}>
-        <div className={styles.label}>PROJECTS</div>
+        <div className={styles.label}>PRODUCTS</div>
         {projects.map((p) => (
           <div key={p.name} className={styles.card}>
             <div className={styles.cardHeader}>
-              <span className={styles.projectName}>{p.name}</span>
+              <span className={styles.projectName}>
+                {p.name}
+                {p.status && <span className={styles.statusBadge}>{p.status}</span>}
+              </span>
               <a href={p.url} target="_blank" rel="noopener noreferrer" className={styles.projectLink}>
                 <i className="ti ti-external-link" aria-hidden="true" />
                 {p.urlLabel}
               </a>
             </div>
+            <div className={styles.projectRole}>{t(p.role)}</div>
             <p className={styles.projectDesc}>{t(p.desc)}</p>
             <div className={styles.stackRow}>
               {p.stack.map((s) => (

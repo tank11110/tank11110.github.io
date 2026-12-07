@@ -19,6 +19,10 @@ export interface ProjectData {
   name: string
   url: string
   urlLabel: string
+  status?: string
+  role: LocalizedString
+  period?: string
+  highlights: LocalizedString[]
   desc: LocalizedString
   stack: string[]
 }
@@ -27,7 +31,7 @@ export interface ExperienceData {
   period: string
   role: LocalizedString
   company: LocalizedString
-  desc: LocalizedString
+  highlights: LocalizedString[]
 }
 
 export interface SkillGroup {

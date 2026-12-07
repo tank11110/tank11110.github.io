@@ -1,14 +1,27 @@
 {
   "projects": [
     {
-      "name": "MemoCacher",
+      "name": "Memocacher",
       "url": "https://memocacher.com/",
       "urlLabel": "memocacher.com",
+      "status": "LIVE",
+      "role": { "zh": "獨立開發 & 維運 · 個人產品", "en": "Solo developer & operator · Personal product" },
+      "period": "2026.11",
+      "highlights": [
+        {
+          "zh": "以行動裝置為主的實體書收藏管理服務，解決系列書籍購買進度難以追蹤的問題，已正式上線對外開放",
+          "en": "Mobile-first service for physical book collectors that tracks purchase progress across a series, live and open to the public"
+        },
+        {
+          "zh": "從產品規劃、前後端開發到 Kubernetes 部署與監控，獨立負責完整生命週期",
+          "en": "Owns the full lifecycle solo, from product planning and frontend/backend development to Kubernetes deployment and monitoring"
+        }
+      ],
       "desc": {
         "zh": "以行動裝置為主的實體書收藏管理服務。針對系列書籍購買進度難以追蹤的痛點設計，讓收藏者隨時透過手機查詢收藏狀態。目前已正式上線對外開放，未來預計擴展更多紀錄與收藏項目功能",
         "en": "A mobile-first app for physical book collectors that makes it easy to track purchase progress across a series. It's live and open to the public, with more collection-tracking features planned."
       },
-      "stack": ["Python", "FastAPI", "Node.js", "NestJS", "GitHub Actions", "ArgoCD", "Terraform", "Kubernetes", "Prometheus", "Grafana"]
+      "stack": ["Python", "FastAPI", "Node.js", "NestJS", "GitHub Actions", "ArgoCD", "Terraform", "Cloudflare", "Kubernetes", "Prometheus", "Grafana"]
     }
   ]
 }

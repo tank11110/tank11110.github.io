@@ -4,8 +4,9 @@
 
 .label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  color: var(--section-label-color);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cta-bg);
   letter-spacing: 2px;
   margin-bottom: 1.25rem;
   display: flex;
@@ -20,23 +21,20 @@
   background: var(--border);
 }
 
-/* Experience */
-.expItem {
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.tlItem {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: 110px 28px 1fr;
+  grid-template-areas: 'date rail body';
 }
 
-.expItem:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-.expDate {
+.tlDate {
+  grid-area: date;
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   color: var(--text-date);
@@ -44,25 +42,148 @@
   line-height: 1.6;
 }
 
-.expRole {
+.tlRail {
+  grid-area: rail;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.tlRail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.tlItem:first-child .tlRail::before { top: 8px; }
+.tlItem:last-child .tlRail::before { bottom: auto; height: 8px; }
+
+.tlDot {
+  position: relative;
+  margin-top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.tlDotEdu {
+  background: var(--bg);
+  border: 2px solid var(--text-muted);
+}
+
+.tlBody {
+  grid-area: body;
+  padding: 0 0 1.75rem 0.5rem;
+}
+
+.tlItem:last-child .tlBody { padding-bottom: 0; }
+
+.tlHead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.tlTitle {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 15px;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 3px;
 }
 
-.expCompany {
+.tlOrg {
   font-size: 13px;
   color: var(--accent);
   font-weight: 500;
-  margin-bottom: 8px;
 }
 
-.expDesc {
+.eduDegree {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.highlights {
+  margin-top: 8px;
+  padding-left: 18px;
   font-size: 13px;
   color: var(--text-secondary);
   line-height: 1.7;
+}
+
+/* Products */
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.productHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.productName {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statusBadge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--cta-bg);
+  background: #F1E6D2;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.productLink {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-date);
+  transition: color 0.15s;
+}
+
+.productLink:hover { color: var(--cta-bg); }
+
+.productMeta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.productMeta .tlDate { padding-top: 0; }
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.stackPill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  background: var(--stack-pill-bg);
+  border-radius: 3px;
+  color: var(--stack-pill-text);
 }
 
 /* Skills */
@@ -103,41 +224,19 @@
   background: var(--skill-hover-bg);
 }
 
-/* Education */
-.eduItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.eduItem:last-child {
-  border-bottom: none;
-}
-
-.eduSchool {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: 3px;
-}
-
-.eduDegree {
-  font-size: 13px;
-  color: var(--accent);
-}
-
-.eduYear {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--text-date);
-  padding-top: 2px;
-  white-space: nowrap;
-}
-
 @media (max-width: 600px) {
-  .expItem { grid-template-columns: 1fr; gap: 4px; }
-  .expDate { padding-top: 0; }
+  .tlItem {
+    grid-template-columns: 24px 1fr;
+    grid-template-areas:
+      'rail date'
+      'rail body';
+  }
+  .tlDate { padding-top: 0; }
+  .tlBody { padding-left: 0.25rem; }
+  .tlItem:first-child .tlRail::before { top: 6px; }
+  .tlDot { margin-top: 3px; }
+}
+
+@media print {
+  .tlDot, .statusBadge, .stackPill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
