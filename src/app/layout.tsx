@@ -5,7 +5,7 @@ import { LangProvider } from '@/hooks/useLang'
 import Navbar from '@/components/layout/Navbar'
 
 export const metadata: Metadata = {
-  title: '張定洋 Intro · Backend / DevOps Engineer',
+  title: '張定洋 Intro · Backend / DevOps · SRE Engineer',
   description: '張定洋的個人網站，提供專案作品集、合作方式介紹，以及完整履歷，歡迎洽談專案合作、外包開發或職缺機會。',
 }
 
